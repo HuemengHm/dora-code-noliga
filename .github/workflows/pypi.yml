@@ -1,0 +1,57 @@
+# 构建并测试 PyPI 包；只有手动运行并勾选 publish 时才发布（PyPI Trusted Publishing，不需要令牌）
+name: pypi
+on:
+  push:
+    paths: ['pypi/**', '.github/workflows/pypi.yml']
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 发布到 PyPI / Publish to PyPI
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: '3.13' }
+      - run: sha256sum -c SHA256SUMS.txt
+      - run: pip install build twine && python -m build --wheel -o dist pypi && twine check --strict dist/*
+      - name: PyPI file limit (100 MB)
+        run: test "$(stat -c %s dist/*.whl)" -lt 100000000
+      - uses: actions/upload-artifact@v7
+        with: { name: dist, path: dist/, retention-days: 5 }
+  test:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+        python: ['3.9', '3.13']
+        exclude: [{ os: macos-latest, python: '3.9' }]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { sparse-checkout: pypi }
+      - uses: actions/setup-python@v7
+        with: { python-version: '${{ matrix.python }}' }
+      - uses: actions/download-artifact@v8
+        with: { name: dist, path: dist }
+      - if: runner.os == 'Linux'
+        run: sudo apt-get install -y fontconfig
+      - run: pip install --no-index --find-links dist dora-code
+      - run: python pypi/test_package.py
+  publish:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with: { name: dist, path: dist }
+      - uses: pypa/gh-action-pypi-publish@release/v1

@@ -1,0 +1,34 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dora-code"
+version = "1.200.0"
+description = "Rounded Fira Code with CJK and Nerd Fonts icons: font files, an installer and Matplotlib support"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "OFL-1.1"
+authors = [{ name = "xenoblues" }]
+keywords = ["font", "monospace", "programming-font", "fira-code", "nerd-fonts", "cjk", "matplotlib"]
+classifiers = [
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Text Processing :: Fonts",
+]
+
+[project.urls]
+Homepage = "https://github.com/xenoblues/dora-code"
+Issues = "https://github.com/xenoblues/dora-code/issues"
+Changelog = "https://github.com/xenoblues/dora-code/blob/main/CHANGELOG.md"
+
+[project.scripts]
+dora-code = "dora_code.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dora_code"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"../fonts" = "dora_code/fonts"
+"../OFL.txt" = "dora_code/OFL.txt"
+"../NOTICES.md" = "dora_code/NOTICES.md"
