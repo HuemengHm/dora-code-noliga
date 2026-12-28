@@ -1,0 +1,15 @@
+{
+  "name": "dora-code",
+  "version": "1.200.0",
+  "description": "Rounded Fira Code with CJK and Nerd Fonts icons, as web fonts | 圆角 Fira Code + 圆角汉字的等宽字体",
+  "keywords": ["font", "webfont", "monospace", "programming-font", "fira-code", "nerd-fonts", "cjk", "ligatures", "chinese", "woff2"],
+  "homepage": "https://github.com/xenoblues/dora-code#readme",
+  "bugs": "https://github.com/xenoblues/dora-code/issues",
+  "repository": { "type": "git", "url": "git+https://github.com/xenoblues/dora-code.git", "directory": "npm" },
+  "license": "OFL-1.1",
+  "author": "xenoblues",
+  "main": "index.css",
+  "style": "index.css",
+  "sideEffects": ["*.css"],
+  "files": ["*.css", "files", "OFL.txt", "NOTICES.md"]
+}

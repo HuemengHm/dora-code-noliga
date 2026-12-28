@@ -132,6 +132,16 @@
 
 **JetBrains IDE**：在“编辑器 → 字体”中选择，并勾选“启用连字”。450 字重可能单独列为 `Dora Code Retina`；找不到时取消“仅显示等宽字体”。
 
+**网页与 Electron 应用**，用 [npm 包](https://www.npmjs.com/package/dora-code)（按需加载的 WOFF2，不会装进系统）：
+
+```bash
+npm install dora-code
+```
+
+```js
+import 'dora-code';   // 然后在 CSS 中使用 font-family: 'Dora Code'
+```
+
 ## 自己构建
 
 hinting 一步需要 Linux 或 WSL。

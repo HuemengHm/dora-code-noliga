@@ -132,6 +132,16 @@ To use stylistic options, change the last line to `"editor.fontLigatures": "'cal
 
 **JetBrains IDEs**: choose the font under Editor → Font and tick "Enable ligatures". The 450 weight may be listed separately as `Dora Code Retina`. If the font is missing, untick "Show only monospaced fonts".
 
+**Web pages and Electron apps**: use the [npm package](https://www.npmjs.com/package/dora-code) (WOFF2 loaded on demand; it does not install the font on your system):
+
+```bash
+npm install dora-code
+```
+
+```js
+import 'dora-code';   // then use font-family: 'Dora Code' in CSS
+```
+
 ## Building
 
 The hinting step needs Linux or WSL.
