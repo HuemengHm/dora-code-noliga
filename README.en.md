@@ -132,6 +132,18 @@ To use stylistic options, change the last line to `"editor.fontLigatures": "'cal
 
 **JetBrains IDEs**: choose the font under Editor → Font and tick "Enable ligatures". The 450 weight may be listed separately as `Dora Code Retina`. If the font is missing, untick "Show only monospaced fonts".
 
+**With pip**, or to show Chinese and Japanese in Matplotlib, use the [PyPI package](https://pypi.org/project/dora-code/):
+
+```bash
+pip install dora-code
+dora-code install     # installs the fonts for the current user
+```
+
+```python
+import dora_code
+dora_code.use_in_matplotlib()   # shows Chinese and Japanese in plots, without installing the font
+```
+
 **Web pages and Electron apps**: use the [npm package](https://www.npmjs.com/package/dora-code) (WOFF2 loaded on demand; it does not install the font on your system):
 
 ```bash
