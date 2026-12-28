@@ -31,7 +31,7 @@ jobs:
       matrix:
         os: [windows-latest, macos-latest, ubuntu-latest]
         python: ['3.9', '3.13']
-        exclude: [{ os: macos-latest, python: '3.9' }]
+        exclude: [{ os: macos-latest, python: '3.9' }, { os: ubuntu-latest, python: '3.9' }]     # 这两种机器不提供 3.9
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
