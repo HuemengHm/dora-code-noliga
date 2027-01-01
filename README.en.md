@@ -2,7 +2,7 @@
 
 **[中文](README.md) | English**
 
-This edition of [Dora Code v1.200](https://github.com/xenoblues/dora-code/tree/v1.200) displays `=>`, `===` and `!=` as separate characters even when your editor enables ligatures. It keeps the original rounded outlines, double-cell Chinese characters and kana, and single-cell Nerd Fonts icons. Both families can be installed together.
+This edition of [Dora Code v1.200](https://github.com/xenoblues/dora-code/tree/v1.200) displays `=>`, `===` and `!=` as separate characters even when your editor enables ligatures. It keeps the original rounded outlines, double-cell Chinese characters and full-width kana, and single-cell Nerd Fonts icons. Both families can be installed together.
 
 ![The same code in Dora Code and Dora Code NL](images/no-ligatures.png)
 

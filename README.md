@@ -2,7 +2,7 @@
 
 **中文 | [English](README.en.md)**
 
-这是 [Dora Code v1.200](https://github.com/xenoblues/dora-code/tree/v1.200) 的无编程连字版。即使编辑器开启连字，`=>`、`===`、`!=` 也会逐字符显示。保留原版圆角字形、双格汉字和假名、单格 Nerd Fonts 图标，可以和原版同时安装。
+这是 [Dora Code v1.200](https://github.com/xenoblues/dora-code/tree/v1.200) 的无编程连字版。即使编辑器开启连字，`=>`、`===`、`!=` 也会逐字符显示。保留原版圆角字形、双格汉字和全角假名、单格 Nerd Fonts 图标，可以和原版同时安装。
 
 ![同一行代码使用原版和无连字版的效果](images/no-ligatures.png)
 
