@@ -1,6 +1,47 @@
+# Dora Code NL
+
+**[中文](README.md) | English**
+
+This edition of [Dora Code v1.200](https://github.com/xenoblues/dora-code/tree/v1.200) displays `=>`, `===` and `!=` as separate characters even when your editor enables ligatures. It keeps the original rounded outlines, double-cell Chinese characters and kana, and single-cell Nerd Fonts icons. Both families can be installed together.
+
+![The same code in Dora Code and Dora Code NL](images/no-ligatures.png)
+
+## Install
+
+1. Try [Regular 400](https://raw.githubusercontent.com/HuemengHm/dora-code-noliga/main/fonts-nl/DoraCodeNL-Regular.otf) or [Retina 450](https://raw.githubusercontent.com/HuemengHm/dora-code-noliga/main/fonts-nl/DoraCodeNL-Retina.otf). For all four weights and their italics, install the [eight OTF files in `fonts-nl/`](fonts-nl).
+2. Restart your editor or terminal and select **Dora Code NL**. Try weight 450 on high-resolution displays. Some applications list it as **Dora Code NL Retina**.
+
+In VS Code, keep your current ligature preference and set the font family and weight.
+
+```json
+{
+  "editor.fontFamily": "'Dora Code NL', monospace",
+  "editor.fontWeight": "450"
+}
+```
+
+The `fonts/` directory and the upstream npm and PyPI packages contain the original fonts.
+
+## Build from the original OTF files
+
+Run these commands from the repository root. Conversion requires FontTools. The tests also use HarfBuzz.
+
+```sh
+python3 -m pip install fonttools==4.69.1 uharfbuzz==0.57.0
+python3 build/no_ligatures.py
+python3 build/test_no_ligatures.py
+```
+
+The script removes programming ligature rules from `calt` and optional style sets. It preserves the widths of multi-cell dashes and individual styles such as the single-storey `g` (`ss11`) and dotted zero (`zero`). To convert NF, EN or EN NF, unpack an [upstream release](https://github.com/xenoblues/dora-code/releases/tag/v1.200) and pass the directory containing the OTF files and the output directory to both scripts, in that order.
+
+Distributed under the [SIL Open Font License 1.1](OFL.txt). See [NOTICES.md](NOTICES.md) for credits and changes.
+
+<details>
+<summary>Original Dora Code documentation for the edition with ligatures</summary>
+
 # Dora Code
 
-[![version 1.200](https://img.shields.io/badge/version-1.200-c8792b?style=flat-square)](../../releases) [![SIL OFL 1.1](https://img.shields.io/badge/license-SIL%20OFL%201.1-5b3a1e?style=flat-square)](OFL.txt) [![based on Fira Code](https://img.shields.io/badge/based%20on-Fira%20Code%206.002-c8792b?style=flat-square)](https://github.com/tonsky/FiraCode)
+[![version 1.200](https://img.shields.io/badge/version-1.200-c8792b?style=flat-square)](https://github.com/xenoblues/dora-code/releases) [![SIL OFL 1.1](https://img.shields.io/badge/license-SIL%20OFL%201.1-5b3a1e?style=flat-square)](OFL.txt) [![based on Fira Code](https://img.shields.io/badge/based%20on-Fira%20Code%206.002-c8792b?style=flat-square)](https://github.com/tonsky/FiraCode)
 
 **[中文](README.md) | English**
 
@@ -57,7 +98,7 @@ Centering in colored segments:
 
 ![icons](images/icons.png)
 
-Text, ligatures and widths are identical in all four families, and they can be installed side by side. The NF and EN families are available from [Releases](../../releases); `fonts/` in this repository holds the default version only.
+Text, ligatures and widths are identical in all four families, and they can be installed side by side. The NF and EN families are available from [Releases](https://github.com/xenoblues/dora-code/releases); `fonts/` in this repository holds the default version only.
 
 A standard-size icon overlaps any text that follows it directly; use the default version in that case.
 
@@ -105,7 +146,7 @@ Characters shared by Chinese and Japanese (such as 直, 骨 and 海) use the mai
 
 ## Installation
 
-Download the `.otf` files from [`fonts/`](fonts) or [Releases](../../releases), select all eight and install. On Windows, choose "**Install for all users**", otherwise some applications cannot find the font. When upgrading, uninstall the old version first, then restart the terminal or editor.
+Download the `.otf` files from [`fonts/`](fonts) or [Releases](https://github.com/xenoblues/dora-code/releases), select all eight and install. On Windows, choose "**Install for all users**", otherwise some applications cannot find the font. When upgrading, uninstall the old version first, then restart the terminal or editor.
 
 **Windows Terminal**, in `profiles.defaults` of `settings.json`:
 
@@ -194,3 +235,5 @@ Released under the [SIL Open Font License 1.1](OFL.txt): free for personal and c
 - [Noto Sans CJK](https://github.com/notofonts/noto-cjk) and [Noto Fonts](https://github.com/notofonts): Chinese characters, kana and additional symbols
 - [Mochi Mono](https://github.com/Euphrosina/mochi-mono): the corner-rounding method and the inspiration
 - [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts): icons
+
+</details>

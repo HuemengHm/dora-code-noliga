@@ -1,5 +1,9 @@
 # 来源与许可 / Sources and notices
 
+Dora Code NL 基于 [xenoblues 的 Dora Code v1.200](https://github.com/xenoblues/dora-code/tree/v1.200)，移除了编程连字规则，并更改了字体名称。沿用 [SIL Open Font License 1.1](OFL.txt)。
+
+Dora Code NL is a derivative of [Dora Code v1.200 by xenoblues](https://github.com/xenoblues/dora-code/tree/v1.200) with programming ligatures removed and font names changed. It retains the [SIL Open Font License 1.1](OFL.txt).
+
 Dora Code 整体以 SIL Open Font License 1.1 发布，全文见 [OFL.txt](OFL.txt)。
 Dora Code is released as a whole under the SIL Open Font License 1.1; see [OFL.txt](OFL.txt).
 

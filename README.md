@@ -1,6 +1,47 @@
+# Dora Code NL
+
+**中文 | [English](README.en.md)**
+
+这是 [Dora Code v1.200](https://github.com/xenoblues/dora-code/tree/v1.200) 的无编程连字版。即使编辑器开启连字，`=>`、`===`、`!=` 也会逐字符显示。保留原版圆角字形、双格汉字和假名、单格 Nerd Fonts 图标，可以和原版同时安装。
+
+![同一行代码使用原版和无连字版的效果](images/no-ligatures.png)
+
+## 安装
+
+1. 下载 [Regular 400](https://raw.githubusercontent.com/HuemengHm/dora-code-noliga/main/fonts-nl/DoraCodeNL-Regular.otf) 或 [Retina 450](https://raw.githubusercontent.com/HuemengHm/dora-code-noliga/main/fonts-nl/DoraCodeNL-Retina.otf) 试用。需要完整的粗体和斜体时，安装 [`fonts-nl/` 中的 8 个 OTF](fonts-nl)。
+2. 重启编辑器或终端，选择 **Dora Code NL**。高分屏可以试试 450 字重。部分应用会把它列为 **Dora Code NL Retina**。
+
+VS Code 可以这样设置，连字开关保持原来的设置即可。
+
+```json
+{
+  "editor.fontFamily": "'Dora Code NL', monospace",
+  "editor.fontWeight": "450"
+}
+```
+
+原版保留在 `fonts/`，上游的 npm 和 PyPI 包提供的也是原版。
+
+## 从原版生成
+
+在仓库根目录运行以下命令。转换只需要 FontTools，测试另用 HarfBuzz。
+
+```sh
+python3 -m pip install fonttools==4.69.1 uharfbuzz==0.57.0
+python3 build/no_ligatures.py
+python3 build/test_no_ligatures.py
+```
+
+脚本从 `calt` 中移除编程符号的组合规则，同时移除能单独产生连字的可选样式。长破折号仍占原来的格数，也保留了单层 `g`（`ss11`）、中间带点的 `0`（`zero`）等单字样式。也可以从[上游发布页](https://github.com/xenoblues/dora-code/releases/tag/v1.200)下载 NF、EN 或 EN NF。将解压后包含 OTF 的目录和输出目录依次传给上述两个脚本，便可生成并检查对应的 NL 家族。
+
+沿用 [SIL Open Font License 1.1](OFL.txt)。字体来源和修改说明见 [NOTICES.md](NOTICES.md)。
+
+<details>
+<summary>查看上游 Dora Code 说明（含连字的原版）</summary>
+
 # Dora Code
 
-[![version 1.200](https://img.shields.io/badge/version-1.200-c8792b?style=flat-square)](../../releases) [![SIL OFL 1.1](https://img.shields.io/badge/license-SIL%20OFL%201.1-5b3a1e?style=flat-square)](OFL.txt) [![based on Fira Code](https://img.shields.io/badge/based%20on-Fira%20Code%206.002-c8792b?style=flat-square)](https://github.com/tonsky/FiraCode)
+[![version 1.200](https://img.shields.io/badge/version-1.200-c8792b?style=flat-square)](https://github.com/xenoblues/dora-code/releases) [![SIL OFL 1.1](https://img.shields.io/badge/license-SIL%20OFL%201.1-5b3a1e?style=flat-square)](OFL.txt) [![based on Fira Code](https://img.shields.io/badge/based%20on-Fira%20Code%206.002-c8792b?style=flat-square)](https://github.com/tonsky/FiraCode)
 
 **中文 | [English](README.en.md)**
 
@@ -57,7 +98,7 @@
 
 ![icons](images/icons.png)
 
-四个家族的文字、连字和字宽完全相同，可以同时安装。NF 与 EN 系列在 [Releases](../../releases) 下载，仓库的 `fonts/` 只放默认版本。
+四个家族的文字、连字和字宽完全相同，可以同时安装。NF 与 EN 系列在 [Releases](https://github.com/xenoblues/dora-code/releases) 下载，仓库的 `fonts/` 只放默认版本。
 
 标准尺寸的图标后面如果紧跟文字，会与文字重叠；遇到这种情况请用默认版本。
 
@@ -105,7 +146,7 @@
 
 ## 安装
 
-在 [`fonts/`](fonts) 或 [Releases](../../releases) 下载 `.otf`，选中全部 8 个文件后安装。Windows 建议选“**为所有用户安装**”，否则部分软件读不到。升级时请先卸载旧版，再重启终端或编辑器。
+在 [`fonts/`](fonts) 或 [Releases](https://github.com/xenoblues/dora-code/releases) 下载 `.otf`，选中全部 8 个文件后安装。Windows 建议选“**为所有用户安装**”，否则部分软件读不到。升级时请先卸载旧版，再重启终端或编辑器。
 
 **Windows Terminal**，在 `settings.json` 的 `profiles.defaults` 中：
 
@@ -194,3 +235,5 @@ python3 build/variants.py h nf out
 - [Noto Sans CJK](https://github.com/notofonts/noto-cjk) 与 [Noto Fonts](https://github.com/notofonts)：汉字、假名与补充符号
 - [Mochi Mono](https://github.com/Euphrosina/mochi-mono)：圆角算法与灵感来源
 - [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts)：图标
+
+</details>
